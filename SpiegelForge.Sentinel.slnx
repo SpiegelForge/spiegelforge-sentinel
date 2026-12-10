@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/ai-gateway/">
+    <Project Path="src/ai-gateway/SpiegelForge.Sentinel.AiGateway.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+  <Folder Name="/tests/ai-gateway-tests/">
+    <Project Path="tests/ai-gateway-tests/SpiegelForge.Sentinel.AiGateway.Tests.csproj" />
+  </Folder>
+</Solution>

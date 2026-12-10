@@ -1,0 +1,88 @@
+@baseUrl = http://127.0.0.1:5182
+
+### Check local gateway and model configuration
+GET {{baseUrl}}/health
+Accept: application/json
+
+### Request a consented local analysis
+POST {{baseUrl}}/api/v1/analysis
+Content-Type: application/json
+Accept: application/json
+
+{
+  "consentAcknowledged": true,
+  "architecture": {
+    "name": "Synthetic profile service",
+    "description": "A fictional service used to test local architecture analysis.",
+    "components": [
+      {
+        "id": "client-1",
+        "type": "client",
+        "name": "Synthetic clients",
+        "description": "Generated requests only.",
+        "replicas": 1,
+        "serviceLatencyMs": 0,
+        "concurrency": 1,
+        "availability": 1,
+        "dataClassification": "public",
+        "trustBoundaryId": "boundary-public",
+        "controls": {
+          "authentication": "unknown",
+          "authorization": "unknown",
+          "transportEncryption": "unknown",
+          "rateLimiting": "unknown",
+          "auditLogging": "unknown",
+          "resilience": "unknown"
+        }
+      },
+      {
+        "id": "service-1",
+        "type": "service",
+        "name": "Synthetic profile service",
+        "description": "A fictional application service.",
+        "replicas": 1,
+        "serviceLatencyMs": 50,
+        "concurrency": 2,
+        "availability": 1,
+        "dataClassification": "internal",
+        "trustBoundaryId": "boundary-private",
+        "controls": {
+          "authentication": "declared",
+          "authorization": "declared",
+          "transportEncryption": "declared",
+          "rateLimiting": "unknown",
+          "auditLogging": "unknown",
+          "resilience": "unknown"
+        }
+      }
+    ],
+    "connections": [
+      {
+        "id": "flow-1",
+        "source": "client-1",
+        "target": "service-1",
+        "label": "Synthetic request"
+      }
+    ],
+    "trustBoundaries": [
+      {
+        "id": "boundary-public",
+        "name": "Synthetic client boundary",
+        "description": "A declared public side."
+      },
+      {
+        "id": "boundary-private",
+        "name": "Synthetic application boundary",
+        "description": "A declared application side."
+      }
+    ]
+  },
+  "findings": []
+}
+
+### Missing required request data returns a validation problem
+POST {{baseUrl}}/api/v1/analysis
+Content-Type: application/json
+Accept: application/problem+json
+
+{}

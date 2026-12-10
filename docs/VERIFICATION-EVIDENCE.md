@@ -1,0 +1,48 @@
+# Verification evidence
+
+Record only checks that actually ran. A successful build does not prove security, assistive-technology usability, simulation calibration, or deployment readiness.
+
+## Product checks
+
+| Check | Result | Evidence |
+|---|---|---|
+| `npm run typecheck` | PASS | Vue/TypeScript project check completed without diagnostics. |
+| `npm test` | PASS | 34 tests across 7 files, including consent gating, evidence-reference validation, stale-proposal rejection, AI proposal transfer, every initial synthetic workload/failure scenario, event/request/queue limits, and measurement-window handling for partial simulations. The M/M/1 analytical reference test averages eight seeded runs. |
+| `npm run benchmark:simulation` | PASS | Vitest 5.1.2, Node 22.23.2, Windows 10 Home, AMD Ryzen 9 5950X; 64 samples per profile. Baseline (20 requests/s, 30 s): 611 requests, 3,549 events, 45.16 ms mean/run (±2.53% RME). Traffic spike (25 configured/100 effective requests/s, 10 s): 995 requests, 4,696 events, 59.39 ms (±2.36%). Synthetic abusive workload (400 configured/4,000 effective requests/s, 5 s): 20,036 requests, 22,572 events, 321.06 ms (±1.42%). Engine-only local measurements; not a browser/Worker, memory, production-performance, or predictive-accuracy claim. |
+| `npm run build` | PASS | Vite 8.4.2 emitted the static application and dedicated simulation Worker. |
+| `npm run test:e2e -- --workers=1` | PASS | 9 browser tests, including a mocked local-AI response that proves no project request occurs before consent and returned proposals remain subject to explicit human review; the SFS favicon, product title, license and third-party notice links, keyboard workflows, baseline simulation, axe WCAG 2.2 A/AA checks on every workspace, and responsive overflow checks also pass. |
+| `npm run audit` | PASS | npm reported 0 known vulnerabilities for the lockfile. |
+| Initial source release manifest | PASS, local review only | The initial source set contains 69 non-ignored files. Build outputs, dependency directories, test results, and generated public legal copies remain excluded. A targeted scan found no common credential markers or credential-named candidate files; this is not an exhaustive secret scan. The configured source URL is not publicly verified until repository creation and push complete. |
+| `dotnet build SpiegelForge.Sentinel.slnx` | PASS | .NET 10 solution build completed with 0 warnings and 0 errors. |
+| `dotnet test tests\ai-gateway-tests\SpiegelForge.Sentinel.AiGateway.Tests.csproj` | PASS | 11 API tests cover explicit consent, validation Problem Details, local-provider availability, rejection of a model absent from local Ollama tags, evidence-checked proposals, invalid model output, and allowed/blocked origins. |
+| `dotnet list src\ai-gateway\SpiegelForge.Sentinel.AiGateway.csproj package --vulnerable --include-transitive` | PASS | NuGet reported no vulnerable packages in the resolved gateway dependency graph. |
+| Local gateway smoke test | PASS, no model configured | The service bound to `127.0.0.1:5182`; health correctly reported no model configured; OpenAPI included the analysis endpoint and XML DTO descriptions; an allowed development origin returned 200 and an untrusted origin was rejected. |
+| Real browser-to-loopback status check | PASS, development origin only | Chromium at `http://127.0.0.1:5173` checked gateway health through CORS and sent only `GET /health`; no architecture data was sent. |
+| Production build preview interaction | PASS, local preview only | After keyboard canvas interaction, Chromium reported no console errors or uncaught page errors. This does not verify a hosted deployment. |
+| Actual 200% browser zoom | PASS, eight views | In the shared Chromium browser, zoom changed the CSS viewport from 1024px to 512px and device pixel ratio from 1 to 2. Overview, Architecture, Simulation, Security, Compare, Advisor, Reports, and Settings all had document/body scroll widths no greater than their client widths. Zoom was restored to 100%. |
+| Ollama privacy configuration | PASS | User-level `OLLAMA_NO_CLOUD=1` is set. The running Ollama server reports cloud disabled, exposes `qwen3:4b` in local `/api/tags`, and listens only on `127.0.0.1:11434`. The model is installed under `G:\AI Workspaces\Ollama\models`. |
+| Live Ollama inference through updated gateway | PASS, one synthetic request | Ollama 0.40.21 and Qwen3 4B are installed on G:. One explicitly consented, fully synthetic request passed the new local-model gate and returned HTTP 200 in 9.06 s, with two observations and no invalid evidence references. Earlier `ollama ps` output reported 3.2 GB model memory and 100% GPU placement on an NVIDIA GeForce RTX 3080 Ti. These checks verify compatibility only; model quality, broad latency, and production suitability are not evaluated. |
+| Live inference cancellation | PASS, one synthetic request | Aborted a consented synthetic analysis after 200 ms; the client observed cancellation after 232 ms and the gateway remained responsive. This exercises the live HTTP cancellation path, not a model-quality or sustained-load test. |
+| Browser dependency notice generation | PASS, mechanical inventory | `npm run license-notices` produced [THIRD-PARTY-LICENSES.txt](../THIRD-PARTY-LICENSES.txt) for 54 resolved runtime package instances and 25 distinct verbatim license/notice texts, including TypeScript's `ThirdPartyNoticeText.txt`. This checks lockfile SPDX fields and package files; source provenance and legal obligations still need review. The NuGet graph has a separate source-text inventory below. |
+| Browser persistence | PASS | Local browser run saved and reloaded a synthetic project without storage errors after normalizing reactive project data at persistence boundaries. |
+| Remote CI | NOT RUN | No GitHub remote exists yet. The initial local commit and push await GitHub CLI authentication. |
+| Production-host deployment and headers | BLOCKED | No authorized hosting account or staging environment was provided. |
+| Gateway NuGet license notices | PASS, source-text inventory | All 11 resolved gateway packages declare MIT. Their license texts and source commit references are included in [THIRD-PARTY-GATEWAY-LICENSES.txt](../THIRD-PARTY-GATEWAY-LICENSES.txt). Review the generated notices against the final release artifact before distribution. |
+| Sentinel AGPL notice and source link | PASS, local behavior | Settings displays the copyright/no-warranty notice and links to the full AGPL text and configured GitHub source repository. E2E verifies the notice, license page, and source URL; public repository availability remains unverified. The production build contains `dist/LICENSE` (34,523 bytes) and `dist/COPYRIGHT` (224 bytes), and a production-preview check returned HTTP 200 for both assets. |
+| Full AGPL text | PASS, content comparison | The root `LICENSE` contains sections 0–17 and the complete “How to Apply These Terms to Your New Programs” appendix. Whitespace- and URL-scheme-normalized content matches SPDX's AGPL-3.0-only reference text; exact byte identity with GNU's host was not checked because that host was unreachable. `LICENSE` and `public/LICENSE` are byte-identical. |
+| Third-party notices in static output | PASS | The prebuild sync copies both third-party inventories into `public/`; Settings exposes links to each, and E2E checks both return HTTP 200 with expected package entries. |
+| Source file inventory | PASS, local manifest review | Removed the unreferenced Vite/Vue starter component, its three assets, and the unused public icon sprite. The initial 69-file source manifest excludes `node_modules`, build/test outputs, .NET `bin`/`obj`, and generated public legal copies. |
+| Narrator screen-reader spot checks | PASS, limited scope | User confirmed Edge with Narrator reads the Settings copyright/no-warranty and source-availability notice when reading from its heading, and reads the complete `/LICENSE` document. The Overview skip link also reached main content, with Tab moving to the “Active project name” textbox. This remains a spot check, not a full screen-reader review. |
+| Full manual keyboard and screen-reader review | NOT COMPLETE | The Overview skip-link path is verified, but a full task-based review across all workspaces and controls remains outstanding. |
+
+## Observed non-fatal warning
+
+The Vite development server emitted `ResizeObserver loop completed with undelivered notifications` during canvas interaction tests. All eight browser tests passed, and the equivalent keyboard canvas interaction against the built local preview emitted no browser console or page errors. This suggests a development-server-only warning, but its root cause is not established.
+
+## Limits
+
+- Automated axe checks found no WCAG 2.2 A/AA violations in the tested workspaces; this is not a conformance claim.
+- All eight views were checked at 320, 360, 375, 390, 512, 768, 1024, and 1440 CSS pixels after removing root minimum-width constraints. Actual 200% browser zoom was also measured across all eight views. These checks establish reflow, not full text readability or assistive-technology usability.
+- The browser AI analysis test mocks the model response. It verifies consent and review behavior; a separate real-browser test verified the local development-origin health check, not the public production hostname or live Ollama behavior.
+- Simulation tests validate deterministic behavior and a limited analytical reference. They do not establish production predictive accuracy.
+- `npm audit` checks advisories, not software licence obligations or all supply-chain risks.
