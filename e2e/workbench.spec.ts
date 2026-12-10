@@ -58,6 +58,46 @@ test('baseline simulation completes and reports its measurements', async ({ page
   await expect(page.getByText('Complete measurement window')).toBeVisible()
 })
 
+test('simulation scenarios expose reproducible workload and failure outcomes', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Simulation' }).click()
+  await page.getByLabel(/Arrival rate/).fill('20')
+  const duration = page.getByLabel(/Duration/)
+  await duration.fill('10')
+  await duration.press('Tab')
+  await page.getByLabel(/Random seed/).fill('123')
+
+  const run = async (scenario: string) => {
+    await page.getByLabel('Scenario').selectOption(scenario)
+    await page.getByRole('button', { name: /Run simulation/ }).click()
+    await expect(page.locator('.results-section .eyebrow').first()).toContainText(`-${scenario}-`)
+    await expect(page.locator('.simulation-state')).toHaveText('COMPLETE', { timeout: 15_000 })
+    const generated = page.locator('.metric-tile').filter({ hasText: /^Generated/ }).locator('strong')
+    return Number(await generated.innerText())
+  }
+
+  const baselineGenerated = await run('baseline')
+  const spikeGenerated = await run('traffic-spike')
+  expect(spikeGenerated).toBeGreaterThan(baselineGenerated * 2)
+  await expect(page.locator('.results-section .scenario-note')).toContainText('multiplied by 4')
+
+  await run('service-failure')
+  const profileService = page.getByRole('row').filter({ hasText: 'Profile service' })
+  await expect(profileService.getByRole('cell').last()).toHaveText('60%')
+  await expect(page.locator('.metric-tile').filter({ hasText: /^Error rate/ }).locator('strong')).not.toHaveText('0%')
+  await expect(page.locator('.results-section .scenario-note')).toContainText('rejected during the middle 40%')
+  const serviceFailureGenerated = Number(
+    await page.locator('.metric-tile').filter({ hasText: /^Generated/ }).locator('strong').innerText(),
+  )
+  const errorRateTile = page.locator('.metric-tile').filter({ hasText: /^Error rate/ })
+  const terminalErrors = Number((await errorRateTile.locator('small').innerText()).split(' ')[0])
+  expect(terminalErrors / serviceFailureGenerated).toBeGreaterThan(0.2)
+  const serviceFailureErrorRate = await errorRateTile.locator('strong').innerText()
+  console.info(
+    `[scenario-qa] seed=123 duration=10s arrival=20 req/s; baseline=${baselineGenerated} generated; traffic-spike=${spikeGenerated} generated; service-failure=${serviceFailureGenerated} generated, terminalErrors=${terminalErrors}, errorRate=${serviceFailureErrorRate}, profileServiceAvailability=60%`,
+  )
+})
+
 test('local AI sends project context only after explicit consent', async ({ page }) => {
   const gatewayRequests: string[] = []
   let submittedPayload: Record<string, unknown> | undefined
