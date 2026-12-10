@@ -32,7 +32,7 @@ Last updated: 2026-12-10
 - Continue product research: conduct hands-on competitor evaluations, exact EUIPO/TMview and Danish trademark queries, legal-applicability review, and account/plan-specific Simply.com deployment checks. Public competitor claims and unresolved search evidence are documented in [research](RESEARCH.md).
 - Complete human keyboard and screen-reader review. Narrator spot checks now cover the Overview skip-link/first field and the Settings legal notice/full license text; a task-based review of all workspaces and controls remains outstanding. Actual 200% browser zoom produced a 512px CSS viewport from a 1024px viewport; all eight views reflowed without horizontal overflow. This was an automated browser check, not a full visual or assistive-technology evaluation.
 - Confirm the cause of the dev-server-only `ResizeObserver loop completed with undelivered notifications` message. The tested production preview interaction emitted no browser console or page errors, but the root cause is not established.
-- The owner selected AGPL-3.0-only and authorized creating and initially publishing `SpiegelForge/spiegelforge-sentinel`. The app source URL is configured, but GitHub CLI authentication is required before repository creation and push. Paid services, DNS/hosting provisioning, and public deployment still require separate approval.
+- The owner selected AGPL-3.0-only and authorized creating and initially publishing `SpiegelForge/spiegelforge-sentinel`. The public `main` branch contains initial release commit `ef6ed51a73bd0f6d82672d02c0c6cc38bb1e1d50` (69 files). Paid services, DNS/hosting provisioning, and public deployment still require separate approval.
 
 ## Decisions and boundaries
 
@@ -43,13 +43,13 @@ Last updated: 2026-12-10
 - Keep simulation in a dedicated Worker and pass plain validated snapshots across the Worker boundary.
 - Treat all simulation output as model evidence, not production observation, calibrated prediction, or a digital twin.
 - Do not transmit project data to the local AI gateway without per-request explicit user consent. The gateway connects only to loopback Ollama and verifies the configured model is locally available; cloud AI providers are not implemented.
-- License Sentinel under AGPL-3.0-only. Public builds require corresponding source access; the configured source endpoint is `https://github.com/SpiegelForge/spiegelforge-sentinel`. Verify that it is public and matches the running version before deployment.
+- License Sentinel under AGPL-3.0-only. Public builds require corresponding source access; the configured public endpoint is `https://github.com/SpiegelForge/spiegelforge-sentinel`. Match any deployment to its source revision.
 - Use synthetic demonstration data only. Browser persistence is not encrypted.
 
 ## Environment and repository
 
 - The project folder was empty and had no `.git` metadata at discovery. The owner confirms there is no commit history and no changes have been committed; the local `main` branch has no remote. The workspace root is not a Git repository.
-- Ollama 0.40.21 is installed at `G:\AI Workspaces\Ollama\app`, with `qwen3:4b` stored under `G:\AI Workspaces\Ollama\models`. User-level `OLLAMA_MODELS`, `OLLAMA_NO_CLOUD=1`, and loopback-only `OLLAMA_HOST` settings persist. The running server reports cloud disabled, lists the local Qwen model, and listens only on `127.0.0.1:11434`. Restart VS Code or open a fresh terminal to load the installer-updated user PATH and environment. No remote repository, hosting account, or staging environment exists; the owner accepts the unresolved trademark risk for the product name.
+- Ollama 0.40.21 is installed at `G:\AI Workspaces\Ollama\app`, with `qwen3:4b` stored under `G:\AI Workspaces\Ollama\models`. User-level `OLLAMA_MODELS`, `OLLAMA_NO_CLOUD=1`, and loopback-only `OLLAMA_HOST` settings persist. The running server reports cloud disabled, lists the local Qwen model, and listens only on `127.0.0.1:11434`. Restart VS Code or open a fresh terminal to load the installer-updated user PATH and environment. The public source repository is established; no hosting account or staging environment exists. The owner accepts the unresolved trademark risk for the product name.
 - Approved working hostname: `sentinel.spiegelforge.dk`; DNS and hosting compatibility remain unverified.
 
 ## Verification

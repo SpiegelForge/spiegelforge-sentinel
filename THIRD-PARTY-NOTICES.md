@@ -44,7 +44,7 @@ The prebuild sync also copies both third-party license inventories into the stat
 
 The corresponding source must be offered with distributed builds, and modified network-hosted versions must prominently offer source access under AGPL section 13. A public, unauthenticated GitHub repository can serve as the source endpoint when the running app links to the exact corresponding release source; a SpiegelForge subdomain is optional. A subdomain that only describes the source or points to a private/unavailable repository is not enough. Keep each deployed version's source available while that version is offered. See [GNU AGPLv3 section 13](https://www.gnu.org/licenses/agpl-3.0.html#section13) and the [FSF AGPL FAQ](https://www.gnu.org/licenses/gpl-faq.html#AGPLv3InteractingRemotely).
 
-The configured source endpoint is [github.com/SpiegelForge/spiegelforge-sentinel](https://github.com/SpiegelForge/spiegelforge-sentinel). The owner has authorized creation and initial publication; the repository must be verified public and matched to the deployed source before any public deployment.
+The source endpoint is [github.com/SpiegelForge/spiegelforge-sentinel](https://github.com/SpiegelForge/spiegelforge-sentinel). The public repository contains the initial 69-file source release at commit `ef6ed51a73bd0f6d82672d02c0c6cc38bb1e1d50`. Match each distributed or deployed build to its corresponding source revision; public app deployment remains separately unauthorized.
 
 ## Release boundary
 

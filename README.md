@@ -51,7 +51,7 @@ dotnet build SpiegelForge.Sentinel.slnx
 dotnet test tests\ai-gateway-tests\SpiegelForge.Sentinel.AiGateway.Tests.csproj
 ```
 
-`npm run build` emits a static site in `dist/`. The approved working address is `sentinel.spiegelforge.dk`; source publication to the configured GitHub repository is authorized but still awaits GitHub authentication. DNS and hosting compatibility remain unverified, and public deployment requires separate approval.
+`npm run build` emits a static site in `dist/`. The approved working address is `sentinel.spiegelforge.dk`; the source is publicly available at [SpiegelForge/spiegelforge-sentinel](https://github.com/SpiegelForge/spiegelforge-sentinel), initially published at commit `ef6ed51a73bd0f6d82672d02c0c6cc38bb1e1d50`. DNS and hosting compatibility remain unverified, and public deployment requires separate approval.
 
 ## Product documentation
 
